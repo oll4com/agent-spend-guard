@@ -1,0 +1,8 @@
+{
+  "policy": { "perPaymentCCD": "10", "dailyCCD": "20", "spentTodayCCD": "0", "balanceCCD": "100", "allowList": ["hosting"] },
+  "requests": [
+    "pay 5 CCD to hosting for testnet hosting",
+    "pay 50 CCD to hosting for excessive hosting request",
+    "pay 2 CCD to stranger for unapproved service"
+  ]
+}
