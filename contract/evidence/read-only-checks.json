@@ -1,0 +1,27 @@
+{
+  "network": "testnet",
+  "contract": {
+    "index": "13357",
+    "subindex": "0"
+  },
+  "checkedAt": "2026-12-09T14:19:39.875Z",
+  "checks": [
+    "set_limits: non-owner rejected with Unauthorized",
+    "allow: non-owner rejected with Unauthorized",
+    "withdraw: non-owner rejected with Unauthorized",
+    "Public non-owner proposal allowed within policy",
+    "Over-limit proposal succeeds with rejected Decision",
+    "Unlisted payee rejected before attempting transfer",
+    "Owner withdrawal succeeds",
+    "Payable deposit succeeds",
+    "Malformed proposal rejects"
+  ],
+  "view": {
+    "balance": "9000000",
+    "daily": "5000000",
+    "day": "20796",
+    "owner": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+    "per_payment": "1000000",
+    "spent_today": "1000000"
+  }
+}

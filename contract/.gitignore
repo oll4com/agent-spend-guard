@@ -1,0 +1,7 @@
+/.cargo/
+/.rustup/
+/.tools/
+/target/
+/private/
+/scripts/node_modules/
+/core

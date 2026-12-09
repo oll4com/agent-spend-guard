@@ -1,0 +1,66 @@
+{
+  "network": "testnet",
+  "registry": {
+    "index": "12802",
+    "subindex": "0"
+  },
+  "owner": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+  "spendGuard": {
+    "index": "13357",
+    "subindex": "0"
+  },
+  "metadata": {
+    "name": "Agent Spend Guard",
+    "spendGuard": "13357,0",
+    "source": "https://github.com/oll4com/agent-spend-guard",
+    "identity": "testnet registration only; no verified-human claim"
+  },
+  "transaction": "144da75859c8f9d45276015f30fb8487bcb439cee1a1746c078ee622fe8e669c",
+  "status": "finalized",
+  "events": [
+    {
+      "Mint": {
+        "amount": "1",
+        "owner": {
+          "Account": [
+            "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE"
+          ]
+        },
+        "token_id": "5b08000000000000"
+      }
+    },
+    {
+      "Registered": [
+        {
+          "agent_uri": {
+            "None": []
+          },
+          "external_reference": {
+            "None": []
+          },
+          "metadata_hash": {
+            "None": []
+          },
+          "owner_account": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+          "registered_at": "2026-12-09T14:32:34.361+00:00",
+          "token_id": "5b08000000000000"
+        }
+      ]
+    },
+    {
+      "AgentWalletSet": [
+        {
+          "new_wallet": {
+            "Some": [
+              "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE"
+            ]
+          },
+          "token_id": "5b08000000000000",
+          "updated_at": "2026-12-09T14:32:34.361+00:00"
+        }
+      ]
+    }
+  ],
+  "explorer": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=144da75859c8f9d45276015f30fb8487bcb439cee1a1746c078ee622fe8e669c",
+  "tokenId": "2139"
+}

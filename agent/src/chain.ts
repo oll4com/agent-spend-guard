@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import {
   AccountAddress, AccountTransactionType, BlockHash, CcdAmount, ContractAddress,
   ContractEvent, ContractName, Energy, EntrypointName, Parameter, ReceiveName,
-  TransactionExpiry, TransactionHash, TransactionKindString, TransactionSummaryType,
+  TransactionExpiry, TransactionHash, TransactionKindString, TransactionSummaryType, ReturnValue,
   buildAccountSigner, parseWallet, parseRawModuleSchema,
   serializeUpdateContractParameters, deserializeReceiveReturnValue, signTransaction,
   type AccountTransaction, type UpdateContractInput,
@@ -56,7 +56,7 @@ export async function connect() {
   async function view(): Promise<unknown> {
     const result = await client.invokeContract({ contract: address, method: ReceiveName.fromString('spend_guard.view'), parameter: Parameter.empty() });
     if (result.tag !== 'success' || !result.returnValue) throw new Error('Contract view failed');
-    return deserializeReceiveReturnValue(bytes(result.returnValue.buffer), schema,
+    return deserializeReceiveReturnValue(bytes(ReturnValue.toBuffer(result.returnValue)), schema,
       ContractName.fromString('spend_guard'), EntrypointName.fromString('view'));
   }
 

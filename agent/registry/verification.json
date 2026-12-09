@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-12-09T14:38:02.932Z",
+  "network": "testnet",
+  "token_address": "JyP9Vc2zs8dYv8WuALQkk",
+  "token_id": "2139",
+  "token_id_u64": 2139,
+  "owner_account": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+  "agent_wallet": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+  "status": "Active",
+  "registered_at": "2026-12-09T14:32:34.361+00:00",
+  "spendGuard": "13357,0"
+}

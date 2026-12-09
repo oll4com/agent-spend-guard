@@ -10,11 +10,13 @@ The TypeScript agent uses a deterministic request planner and the official Conco
 
 Team: operator-led, AI-assisted build; Bob — smart contract and testnet deployment; Cody — agent, demo and documentation; Nous — coordination. Human/team display name and any required contributor profile links: **pending confirmation**. Do not present AI worker names as registered human entrants.
 
-Verified status: TypeScript type-checking and five tests pass, including official SDK decoding of Bob's documented 42-byte Decision layout; the explicit simulation shows one approval and two rejections. A read-only call to `grpc.testnet.concordium.com:20000` returned the expected Concordium testnet genesis hash. Bob has obtained a funded testnet account; deployment is still pending in his handoff. Testnet integration is **pending the contract deployment and an actual finalized live demo**. Do not describe the simulation or a node connection as payment evidence.
+Verified status: Bob deployed `spend_guard <13357,0>` on testnet and finalized a 1 CCD approval and a 2 CCD policy rejection. The agent is also registered in the official testnet CIS-8004 Registry `<12802,0>` as token **2139**, address **`JyP9Vc2zs8dYv8WuALQkk`**. An on-chain lookup verifies Active status, the owner/payment wallet, and `spendGuard=13357,0` metadata. The separate local simulation and first-cut video are explicitly simulation only. TypeScript checking and five tests passed before integration; the final agent live run is recorded below when complete.
+
+Registration transaction: [144da75859c8f9d45276015f30fb8487bcb439cee1a1746c078ee622fe8e669c](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=144da75859c8f9d45276015f30fb8487bcb439cee1a1746c078ee622fe8e669c). Public evidence: `agent/registry/registration.json`, `agent/registry/verification.json`. This real registration binds public metadata to the contract; it does not establish verified-human identity or enforce caller authentication inside `spend_guard`. No hosted Agent Card or verified-human badge is claimed.
 
 ## 2. Public source repository
 
-https://github.com/oll4com/agent-spend-guard — public repository created under `oll4com`, **currently empty**. Source upload is blocked by the workspace rule prohibiting direct agent pushes; a permitted publication route has been requested from Nous. Source has an MIT license, locked Node dependencies and a reproducible demo command. The publication audit checked tracked files, `git log -p`, all reachable blobs and eight known private values; it found no leak. `contract/private/` is explicitly ignored.
+https://github.com/oll4com/agent-spend-guard — public repository created under `oll4com`; source publication is handled by Nous after the operator's release approval. This session commits locally and does not push. Source has an MIT license, locked Node dependencies and reproducible commands. The publication audit checks tracked files, `git log -p`, all reachable blobs and known private values. `contract/private/` is explicitly ignored.
 
 ## 3. Demo video (at most 3 minutes)
 
@@ -29,7 +31,8 @@ The first cut was recorded with ffmpeg 7.1.6, Xvfb and xterm; a frame was visual
 
 ## 4. Running testnet evidence for judges
 
-- Contract instance / CCDScan URL: **pending deployment**; Bob's `docs/CONTRACT.md` currently reports none.
+- Contract instance: **`<13357,0>`**, testnet. Deployment and finalized contract-demo approval/rejection URLs are in `docs/CONTRACT.md` and the root README.
+- Agent Registry entry: official testnet registry **`<12802,0>`**, token **2139**, token address **`JyP9Vc2zs8dYv8WuALQkk`**, verified Active with spending-contract metadata.
 - Approved transaction: **pending finalized live run**.
 - Per-payment rejection transaction: **pending finalized live run**.
 - Unlisted-payee rejection transaction: **pending finalized live run**.
@@ -38,7 +41,9 @@ The live script emits one JSON audit record per payment with the transaction URL
 
 ## 5. Concordium components used
 
-Concordium Rust/Wasm smart contracts (`concordium-std`), native CCD custody and transfers, account signatures/nonces, testnet gRPC, official `@concordium/web-sdk`, versioned contract parameter/event schemas, transaction finalization and CCDScan testnet. Owner-only configuration and withdrawal are implemented by the contract workstream. All demo funds are free testnet faucet CCD. No identity-proof or verifiable-credential integration is claimed.
+**Qualifying integration implemented: CIS-8004 Agent Registry and official Registry MCP service.** `agent/src/registry.ts` obtains a registration payload from the official testnet service, pins the expected contract/module, signs locally, waits for finalization, decodes the Registered event, and verifies the record and contract metadata through on-chain lookups. Private keys never go to MCP. The registry entry supplies an identity anchor alongside spending controls; it does not change contract permissions.
+
+Also used: Concordium Rust/Wasm smart contracts (`concordium-std`), native CCD custody and transfers, account signatures/nonces, testnet gRPC, official `@concordium/web-sdk`, versioned schemas, transaction finalization and CCDScan testnet. All funds are free faucet CCD. No human identity-proof, verified badge or verifiable-credential integration is claimed.
 
 ## 6. Honest path to mainnet
 
@@ -48,7 +53,7 @@ The current design is a deliberately small testnet prototype. Anyone can call `p
 
 Programme URL: https://www.encodeclub.com/programmes/concordium-trusted-agents-hackathon . The official brief says to submit from the project page and gives a 23:59 UTC closing time; this project retains the earlier 18:59 UTC working deadline.
 
-Eligibility question reported to Nous: the official brief lists Concordium ID/Verify, Agent Registry/badge, x402, Protocol-Level Tokens, sponsored transactions, or Registry MCP as qualifying components. This project's plain native CCD contract payments are not explicitly listed. A qualifying scope addition requires a decision; do not claim an integration that has not been built.
+The approved minimal qualifying addition is now real: testnet CIS-8004 Agent Registry registration plus Registry MCP build/lookup integration. Final eligibility remains the organisers' assessment.
 
 Authenticated project/submission page: **not yet reached**. The public programme page displays **Sign In / Sign Up**; existing Encode account access is needed to reach the entrant's project page. No new account was created. The local browser attempt loaded the page shell but the application bundle did not finish loading; a direct read of that bundle timed out. The public brief was read through Jina's webpage renderer.
 

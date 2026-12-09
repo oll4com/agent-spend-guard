@@ -1,0 +1,70 @@
+{
+  "network": "testnet",
+  "owner": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+  "moduleSha256": "e8d2b9f10ce40bcc9c30b58f011a5b90756123b4fce99ec45911bf9ee34a7e11",
+  "transactions": {
+    "deploy": {
+      "hash": "a85fa541259acf7d0b0738ac4f2254272e209620b4a495b7f22a8dece5927c6f",
+      "status": "finalized",
+      "ccdscan": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=a85fa541259acf7d0b0738ac4f2254272e209620b4a495b7f22a8dece5927c6f"
+    },
+    "initRejected": {
+      "hash": "eb19197f10f09454135b0f4885fed99c0de000d007ed1bb335ea489232fd9cb4",
+      "status": "rejected",
+      "ccdscan": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=eb19197f10f09454135b0f4885fed99c0de000d007ed1bb335ea489232fd9cb4"
+    },
+    "init": {
+      "hash": "07bf16bcbacef90f090f02ed03391b05737bed5b26076d72d2963294ec1c9c85",
+      "status": "finalized",
+      "ccdscan": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=07bf16bcbacef90f090f02ed03391b05737bed5b26076d72d2963294ec1c9c85"
+    },
+    "deposit": {
+      "hash": "44fd7a74f9cb0afe8339be970fcb63180379896ed3acb0eb08a7fc46460dd91f",
+      "status": "finalized",
+      "ccdscan": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=44fd7a74f9cb0afe8339be970fcb63180379896ed3acb0eb08a7fc46460dd91f"
+    },
+    "allow": {
+      "hash": "a3f1098fe1fae92b41087b439583f17e587144117b45e7d04478bbf826b928af",
+      "status": "finalized",
+      "ccdscan": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=a3f1098fe1fae92b41087b439583f17e587144117b45e7d04478bbf826b928af"
+    },
+    "approved": {
+      "hash": "0fe6d8d29a281472918adceb68b47d75ca954d8d0a920cfef5e005a305ecbdf5",
+      "status": "finalized",
+      "ccdscan": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=0fe6d8d29a281472918adceb68b47d75ca954d8d0a920cfef5e005a305ecbdf5"
+    },
+    "rejected": {
+      "hash": "8772a837152d5f7d55feea6f32d41d5acb71def0110f1a2290dc1dd7cbc357ab",
+      "status": "finalized",
+      "ccdscan": "https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=8772a837152d5f7d55feea6f32d41d5acb71def0110f1a2290dc1dd7cbc357ab"
+    }
+  },
+  "moduleRef": "e8d2b9f10ce40bcc9c30b58f011a5b90756123b4fce99ec45911bf9ee34a7e11",
+  "contract": {
+    "index": "13357",
+    "subindex": "0"
+  },
+  "decisions": {
+    "approved": {
+      "recipient": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+      "amount": "1000000",
+      "approved": true,
+      "reason": 0
+    },
+    "rejected": {
+      "recipient": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+      "amount": "2000000",
+      "approved": false,
+      "reason": 1
+    }
+  },
+  "view": {
+    "balance": "9000000",
+    "daily": "5000000",
+    "day": "20796",
+    "owner": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+    "per_payment": "1000000",
+    "spent_today": "1000000"
+  },
+  "verifiedAt": "2026-12-09T14:15:15.577Z"
+}

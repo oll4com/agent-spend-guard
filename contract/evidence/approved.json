@@ -1,0 +1,64 @@
+{
+  "blockHash": "ee94cc698943bd7988fab8208798d1f954894c45688bdf460b7a8fc647950ea6",
+  "summary": {
+    "index": "0",
+    "energyCost": {
+      "value": "1093",
+      "__type": "ccd_energy"
+    },
+    "hash": "0fe6d8d29a281472918adceb68b47d75ca954d8d0a920cfef5e005a305ecbdf5",
+    "type": "accountTransaction",
+    "cost": "10772881",
+    "sender": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+    "transactionType": "update",
+    "events": [
+      {
+        "tag": "Interrupted",
+        "address": {
+          "index": "13357",
+          "subindex": "0",
+          "__type": "ccd_contract_address"
+        },
+        "events": []
+      },
+      {
+        "tag": "Transferred",
+        "from": {
+          "index": "13357",
+          "subindex": "0",
+          "__type": "ccd_contract_address"
+        },
+        "amount": "1000000",
+        "to": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE"
+      },
+      {
+        "tag": "Resumed",
+        "address": {
+          "index": "13357",
+          "subindex": "0",
+          "__type": "ccd_contract_address"
+        },
+        "success": true
+      },
+      {
+        "tag": "Updated",
+        "contractVersion": 1,
+        "address": {
+          "index": "13357",
+          "subindex": "0",
+          "__type": "ccd_contract_address"
+        },
+        "instigator": {
+          "type": "AddressAccount",
+          "address": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE"
+        },
+        "amount": "0",
+        "message": "f53d9c355a52b71326db19a4671699cead38fdf15c11031b883801e99fcfe84040420f00000000000d000000617070726f7665642064656d6f",
+        "receiveName": "spend_guard.propose",
+        "events": [
+          "f53d9c355a52b71326db19a4671699cead38fdf15c11031b883801e99fcfe84040420f00000000000100"
+        ]
+      }
+    ]
+  }
+}

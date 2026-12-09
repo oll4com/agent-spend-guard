@@ -32,12 +32,30 @@ Requests ─► deterministic planner ─► SDK propose ────┘
 
 ## Concordium components
 
-- Rust/Wasm smart contracts and `concordium-std` (see [contract notes](docs/CONTRACT.md), once provided by the contract workstream).
+- Rust/Wasm smart contracts and `concordium-std` (see [contract notes](docs/CONTRACT.md)).
 - Native CCD balances and transfers; account signatures, nonces and transaction finalization.
 - Official `@concordium/web-sdk` Node gRPC client, versioned module schemas and contract events.
 - Concordium testnet, free faucet CCD and CCDScan testnet transaction evidence.
+- **CIS-8004 Agent Registry**, using the official Registry MCP payload builder, a locally signed testnet transaction, and on-chain record/metadata lookups.
 
 This prototype does not implement Concordium identity proofs, verifiable credentials or an LLM planner. It demonstrates on-chain spending controls around a deterministic agent.
+
+### Real Agent Registry registration
+
+Agent **2139**, token address **`JyP9Vc2zs8dYv8WuALQkk`**, is **Active** in the official testnet CIS-8004 registry `<12802,0>`. Its on-chain `spendGuard` metadata is `13357,0`; its owner and payment wallet are `4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE`.
+
+Registration transaction: [144da75859c8f9d45276015f30fb8487bcb439cee1a1746c078ee622fe8e669c](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=144da75859c8f9d45276015f30fb8487bcb439cee1a1746c078ee622fe8e669c).
+
+This is a real finalized registration, not a simulation. It supplies a discoverable identity record linked to the spending contract; it does **not** authenticate calls to `propose`. No verified-human badge, identity proof, hosted Agent Card, or cross-chain binding is claimed. The testnet identity provider used for the wallet did not authenticate a human.
+
+Recheck the owner, Active status and spending-contract metadata without a wallet:
+
+```sh
+cd agent
+npx --no-install tsx src/registry.ts verify
+```
+
+Evidence: `agent/registry/registration.json` and `agent/registry/verification.json`. The `register` command journals its transaction and resumes it rather than minting again after a timeout.
 
 ## Quickstart
 
@@ -70,23 +88,26 @@ Amounts are exact integer microCCD (1 CCD = 1,000,000 microCCD). Before signing,
 ## Evidence and current status
 
 - Public repository: https://github.com/oll4com/agent-spend-guard — **created; source upload pending the permitted publication route**.
-- Testnet contract: **pending Bob's deployment handoff** in `docs/CONTRACT.md`.
-- Approved / rejected transactions: **pending live demo**; links are printed by the agent.
+- Testnet contract: **`<13357,0>`**, deployed and verified in `docs/CONTRACT.md`.
+- Bob's finalized approval/rejection evidence is available; the separate agent live run follows below when completed.
 - Demo video (maximum 3 minutes): **pending live demo recording**.
 
 First-cut simulation recording: `demo/output/agent-spend-guard-first-cut.mp4`, generated with `python3 demo/record-first-cut.py` (requires ffmpeg, Xvfb and xterm). It records an actual local simulation run and explicitly labels it as not on-chain evidence. It is not the final submission video.
 
-### Live evidence (to be filled after finalization)
+### Live evidence
 
 | Evidence | URL / status |
 | --- | --- |
-| Contract instance | Pending Bob's deployment |
+| Contract instance | `<13357,0>` on Concordium testnet |
+| Registry record | CIS-8004 `<12802,0>`, agent `2139`, Active; linked to `13357,0` |
+| Contract demo: approved 1 CCD | [0fe6d8d29a281472918adceb68b47d75ca954d8d0a920cfef5e005a305ecbdf5](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=0fe6d8d29a281472918adceb68b47d75ca954d8d0a920cfef5e005a305ecbdf5) |
+| Contract demo: rejected 2 CCD | [8772a837152d5f7d55feea6f32d41d5acb71def0110f1a2290dc1dd7cbc357ab](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=8772a837152d5f7d55feea6f32d41d5acb71def0110f1a2290dc1dd7cbc357ab) |
 | Agent-approved payment | Pending live agent run |
 | Agent-rejected payment | Pending live agent run |
 | Final video, at most 3 minutes | Pending live recording |
 | Submission confirmation | Not submitted |
 
-The agent integration matches the interface now documented in `docs/CONTRACT.md`; Bob reports it is not deployed yet. The official testnet gRPC endpoint was reached successfully and its genesis hash verified. A simulation or a node connection is not a deployed-contract proof. See [submission draft](docs/SUBMISSION.md).
+The agent integration matches the deployed interface documented in `docs/CONTRACT.md`. The separate `--simulate` run and first-cut video remain local simulation only. See [submission draft](docs/SUBMISSION.md).
 
 ## Scope and path to mainnet
 

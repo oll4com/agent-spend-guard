@@ -1,0 +1,20 @@
+{
+  "network": "testnet",
+  "address": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+  "credentialTransaction": "65324e1c7fa073f70fd7a42097f6bbfb23ed0306887cd4670c8cacff63c92c9f",
+  "status": {
+    "blockHash": "148836a5348d74a2e3207ac1ec39c7bf7ad7c259f2030f2c49c2736cb422f473",
+    "summary": {
+      "type": "accountCreation",
+      "index": "0",
+      "energyCost": {
+        "value": "54100",
+        "__type": "ccd_energy"
+      },
+      "hash": "65324e1c7fa073f70fd7a42097f6bbfb23ed0306887cd4670c8cacff63c92c9f",
+      "credentialType": "normal",
+      "address": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+      "regId": "aa31755ac02642003047d36cec9626eda70bd83565e94ae5c66f7de0d712ff3277e009abb8af58fb7fc74b4a172beb6c"
+    }
+  }
+}

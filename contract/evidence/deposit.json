@@ -1,0 +1,34 @@
+{
+  "blockHash": "d05e919837078e9ffd4147c923902aedd33db7932b676a049202e0c506dcc548",
+  "summary": {
+    "index": "0",
+    "energyCost": {
+      "value": "561",
+      "__type": "ccd_energy"
+    },
+    "hash": "44fd7a74f9cb0afe8339be970fcb63180379896ed3acb0eb08a7fc46460dd91f",
+    "type": "accountTransaction",
+    "cost": "5529356",
+    "sender": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+    "transactionType": "update",
+    "events": [
+      {
+        "tag": "Updated",
+        "contractVersion": 1,
+        "address": {
+          "index": "13357",
+          "subindex": "0",
+          "__type": "ccd_contract_address"
+        },
+        "instigator": {
+          "type": "AddressAccount",
+          "address": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE"
+        },
+        "amount": "10000000",
+        "message": "",
+        "receiveName": "spend_guard.deposit",
+        "events": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "blockHash": "bdf593c5d518d307dc7c6381ba77753b96f09d6b66e2cb2e128bcc3fef5e4d56",
+  "summary": {
+    "index": "0",
+    "energyCost": {
+      "value": "593",
+      "__type": "ccd_energy"
+    },
+    "hash": "eb19197f10f09454135b0f4885fed99c0de000d007ed1bb335ea489232fd9cb4",
+    "type": "accountTransaction",
+    "cost": "5844756",
+    "sender": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+    "transactionType": "failed",
+    "failedTransactionType": "initContract",
+    "rejectReason": {
+      "tag": "InvalidInitMethod",
+      "contents": {
+        "moduleRef": "00000020e8d2b9f10ce40bcc9c30b58f011a5b90756123b4fce99ec45911bf9ee34a7e11",
+        "initName": "init_init_spend_guard"
+      }
+    }
+  }
+}

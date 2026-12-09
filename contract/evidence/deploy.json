@@ -1,0 +1,19 @@
+{
+  "blockHash": "8405603bd85ef0bc0800999239b28fce93b13159151b01c1529d92eb908a6275",
+  "summary": {
+    "index": "0",
+    "energyCost": {
+      "value": "29305",
+      "__type": "ccd_energy"
+    },
+    "hash": "a85fa541259acf7d0b0738ac4f2254272e209620b4a495b7f22a8dece5927c6f",
+    "type": "accountTransaction",
+    "cost": "288837383",
+    "sender": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+    "transactionType": "deployModule",
+    "moduleDeployed": {
+      "tag": "ModuleDeployed",
+      "contents": "e8d2b9f10ce40bcc9c30b58f011a5b90756123b4fce99ec45911bf9ee34a7e11"
+    }
+  }
+}

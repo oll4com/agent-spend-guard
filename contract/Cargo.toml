@@ -1,0 +1,20 @@
+[package]
+name = "spend_guard"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[features]
+build-schema = ["concordium-std/build-schema"]
+
+[dependencies]
+concordium-std = "11.0"
+
+[profile.release]
+codegen-units = 1
+opt-level = "s"
+panic = "abort"
+lto = true

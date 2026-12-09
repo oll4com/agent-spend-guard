@@ -1,0 +1,36 @@
+{
+  "blockHash": "9d98dc7d3df46d9c23925c5ba37b3b3b8669e3fc4ed3b02af9ce16ce64f068f2",
+  "summary": {
+    "index": "1",
+    "energyCost": {
+      "value": "803",
+      "__type": "ccd_energy"
+    },
+    "hash": "8772a837152d5f7d55feea6f32d41d5acb71def0110f1a2290dc1dd7cbc357ab",
+    "type": "accountTransaction",
+    "cost": "7914569",
+    "sender": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE",
+    "transactionType": "update",
+    "events": [
+      {
+        "tag": "Updated",
+        "contractVersion": 1,
+        "address": {
+          "index": "13357",
+          "subindex": "0",
+          "__type": "ccd_contract_address"
+        },
+        "instigator": {
+          "type": "AddressAccount",
+          "address": "4okXASFzhSdXwmeCzPkzGXVV2QPxEPSgxrehCNThSZRd7Ss1hE"
+        },
+        "amount": "0",
+        "message": "f53d9c355a52b71326db19a4671699cead38fdf15c11031b883801e99fcfe84080841e0000000000160000006f766572207065722d7061796d656e74206c696d6974",
+        "receiveName": "spend_guard.propose",
+        "events": [
+          "f53d9c355a52b71326db19a4671699cead38fdf15c11031b883801e99fcfe84080841e00000000000001"
+        ]
+      }
+    ]
+  }
+}
