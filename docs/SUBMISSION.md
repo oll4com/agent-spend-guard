@@ -1,6 +1,6 @@
-# Agent Spend Guard — submission draft
+# Agent Spend Guard — submission notes
 
-Status: **draft, not submitted**. Hard deadline supplied by the operator's coordinator: **9 December 2026, 18:59 UTC** (10 December 01:59 Bangkok). Replace pending evidence below with verified URLs before submission.
+Status: **final**. The text of sections 1, 5 and 6 is what the hackathon submission form holds. Hard deadline kept by the team: **9 December 2026, 18:59 UTC** (10 December 01:59 Bangkok).
 
 ## 1. What we built, team, and what works today
 
@@ -8,34 +8,34 @@ Agent Spend Guard puts an agent's spending budget inside a Concordium smart cont
 
 The TypeScript agent uses a deterministic request planner and the official Concordium SDK. It submits proposals, waits for finalization and prints schema-decoded decisions with CCDScan links. It deliberately submits excessive requests to demonstrate that enforcement lives on-chain, not in the planner. No runtime LLM or paid API is required.
 
-Team: operator-led, AI-assisted build; Bob — smart contract and testnet deployment; Cody — agent, demo and documentation; Nous — coordination. Human/team display name and any required contributor profile links: **pending confirmation**. Do not present AI worker names as registered human entrants.
+Team: operator-led, AI-assisted build. Bob (smart contract and testnet deployment), Cody (agent, demo and documentation) and Nous (coordination) are AI workers, not registered entrants; the entrant is the operator's registered hackathon account.
 
-Verified status: Bob deployed `spend_guard <13357,0>` on testnet and finalized a 1 CCD approval and a 2 CCD policy rejection. The agent is also registered in the official testnet CIS-8004 Registry `<12802,0>` as token **2139**, address **`JyP9Vc2zs8dYv8WuALQkk`**. An on-chain lookup verifies Active status, the owner/payment wallet, and `spendGuard=13357,0` metadata. The separate local simulation and first-cut video are explicitly simulation only. TypeScript checking and five tests passed before integration; the final agent live run is recorded below when complete.
+Verified status: Bob deployed `spend_guard <13357,0>` on testnet and finalized a 1 CCD approval and a 2 CCD policy rejection. The agent is also registered in the official testnet CIS-8004 Registry `<12802,0>` as token **2139**, address **`JyP9Vc2zs8dYv8WuALQkk`**. An on-chain lookup verifies Active status, the owner/payment wallet, and `spendGuard=13357,0` metadata. The separate local simulation and first-cut video are explicitly simulation only. TypeScript checking and five tests passed. The agent's final live testnet run (9 December 2026, 14:41 UTC) produced one approved payment and two policy rejections, all finalized on-chain (section 4).
 
 Registration transaction: [144da75859c8f9d45276015f30fb8487bcb439cee1a1746c078ee622fe8e669c](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=144da75859c8f9d45276015f30fb8487bcb439cee1a1746c078ee622fe8e669c). Public evidence: `agent/registry/registration.json`, `agent/registry/verification.json`. This real registration binds public metadata to the contract; it does not establish verified-human identity or enforce caller authentication inside `spend_guard`. No hosted Agent Card or verified-human badge is claimed.
 
 ## 2. Public source repository
 
-https://github.com/oll4com/agent-spend-guard — public repository created under `oll4com`; source publication is handled by Nous after the operator's release approval. This session commits locally and does not push. Source has an MIT license, locked Node dependencies and reproducible commands. The publication audit checks tracked files, `git log -p`, all reachable blobs and known private values. `contract/private/` is explicitly ignored.
+https://github.com/oll4com/agent-spend-guard — public repository under `oll4com`; the source is published on `main` with the operator's approval. It has an MIT license, locked Node dependencies and reproducible commands. The publication audit checks tracked files, `git log -p`, all reachable blobs and known private values. `contract/private/` is explicitly ignored.
 
 ## 3. Demo video (at most 3 minutes)
 
-First cut recorded: `demo/output/agent-spend-guard-first-cut.mp4` (67.13 seconds, H.264, 1280×720). It records the actual simulation command with one approval and two rejections, and is visibly labelled **not on-chain evidence** throughout. Final live recording and public video URL remain pending. Proposed final narrative:
+Final video: `demo/video/agent-spend-guard.mp4` in the repository (2 min 55 s, H.264, 1280×720, 1.1 MB). It was recorded from a real run on the Concordium testnet and shows, in order:
 
-- 0:00–0:20 — explain the budget problem and show the deployed contract's policy.
-- 0:20–1:40 — run `./demo/run-demo.sh` using Bob's deployed policy: show a 1 CCD approval, a 2 CCD per-payment rejection, and a 0.5 CCD unlisted-payee rejection.
-- 1:40–2:30 — open the printed CCDScan testnet links and show actual decision events.
-- 2:30–2:50 — show the source repository and state prototype limitations and the path to mainnet.
+- the budget problem and the deployed contract's policy (`spend_guard <13357,0>`: 1 CCD per payment, 5 CCD per day, allowed payees only);
+- the live Agent Registry verification (CIS-8004 `<12802,0>`, token 2139, Active);
+- the live agent run `./demo/run-demo.sh`: a 1 CCD approval, a 2 CCD per-payment rejection and a 0.5 CCD unlisted-payee rejection, each with its finalized transaction hash;
+- what is proven on testnet, the prototype's limits and the path to mainnet.
 
-The first cut was recorded with ffmpeg 7.1.6, Xvfb and xterm; a frame was visually checked for readable labels/results. Chrome 158 is also available. No narration or paid service was used.
+The video was recorded with ffmpeg, Xvfb and xterm from the terminal output of the real run; no narration or paid service was used. The earlier first cut (`demo/output/agent-spend-guard-first-cut.mp4`, 67 seconds) records the local simulation and is labelled **not on-chain evidence**; it is not the submission video.
 
 ## 4. Running testnet evidence for judges
 
 - Contract instance: **`<13357,0>`**, testnet. Deployment and finalized contract-demo approval/rejection URLs are in `docs/CONTRACT.md` and the root README.
 - Agent Registry entry: official testnet registry **`<12802,0>`**, token **2139**, token address **`JyP9Vc2zs8dYv8WuALQkk`**, verified Active with spending-contract metadata.
-- Approved transaction: **pending finalized live run**.
-- Per-payment rejection transaction: **pending finalized live run**.
-- Unlisted-payee rejection transaction: **pending finalized live run**.
+- Agent-approved transaction (1 CCD to the allowed payee): [e087f890c4732dcaa07dc544ec7aa678d28a36df19ecfbda0574ad0e3aa42036](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=e087f890c4732dcaa07dc544ec7aa678d28a36df19ecfbda0574ad0e3aa42036).
+- Agent per-payment rejection transaction (2 CCD): [7c919bd7ae644590b9cbbb8ad42920f23d757d45b81e2b17b175afb49bdb1ca1](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=7c919bd7ae644590b9cbbb8ad42920f23d757d45b81e2b17b175afb49bdb1ca1).
+- Agent unlisted-payee rejection transaction (0.5 CCD): [b9d867c02cd9322788615897fd43d8b61ea35a155e37f5b3194a24d314e06d69](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=b9d867c02cd9322788615897fd43d8b61ea35a155e37f5b3194a24d314e06d69).
 
 The live script emits one JSON audit record per payment with the transaction URL. A policy rejection is a successful contract invocation carrying `approved: false`, not necessarily a failed blockchain transaction.
 
@@ -55,6 +55,6 @@ Programme URL: https://www.encodeclub.com/programmes/concordium-trusted-agents-h
 
 The approved minimal qualifying addition is now real: testnet CIS-8004 Agent Registry registration plus Registry MCP build/lookup integration. Final eligibility remains the organisers' assessment.
 
-Authenticated project/submission page: **not yet reached**. The public programme page displays **Sign In / Sign Up**; existing Encode account access is needed to reach the entrant's project page. No new account was created. The local browser attempt loaded the page shell but the application bundle did not finish loading; a direct read of that bundle timed out. The public brief was read through Jina's webpage renderer.
+Authenticated project page: reached on 9 December 2026 with the entrant's existing Encode Club session (programme dashboard: `https://www.encodeclub.com/my-programmes/concordium-trusted-agents-hackathon`). No new account was created.
 
-Confirmation URL or email: **none; not submitted**.
+Confirmation URL or email: added here after the final submit.

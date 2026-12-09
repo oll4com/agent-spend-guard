@@ -87,12 +87,12 @@ Amounts are exact integer microCCD (1 CCD = 1,000,000 microCCD). Before signing,
 
 ## Evidence and current status
 
-- Public repository: https://github.com/oll4com/agent-spend-guard — **created; source upload pending the permitted publication route**.
+- Public repository: https://github.com/oll4com/agent-spend-guard — public, source published on `main`.
 - Testnet contract: **`<13357,0>`**, deployed and verified in `docs/CONTRACT.md`.
-- Bob's finalized approval/rejection evidence is available; the separate agent live run follows below when completed.
-- Demo video (maximum 3 minutes): **pending live demo recording**.
+- The agent's own live testnet run (9 December 2026): one approved payment and two policy rejections, all finalized on-chain. The JSON audit records are in `demo/live-payments.jsonl`.
+- Demo video (maximum 3 minutes): [`demo/video/agent-spend-guard.mp4`](demo/video/agent-spend-guard.mp4) — 2 min 55 s, H.264, 1280×720. It records the live Agent Registry verification and the real testnet payments below.
 
-First-cut simulation recording: `demo/output/agent-spend-guard-first-cut.mp4`, generated with `python3 demo/record-first-cut.py` (requires ffmpeg, Xvfb and xterm). It records an actual local simulation run and explicitly labels it as not on-chain evidence. It is not the final submission video.
+First-cut simulation recording: `demo/output/agent-spend-guard-first-cut.mp4`, generated with `python3 demo/record-first-cut.py` (requires ffmpeg, Xvfb and xterm). It records an actual local simulation run and explicitly labels it as not on-chain evidence. The final video is generated with `python3 demo/present-final.py`; that script refuses to run again once `demo/live-payments.jsonl` exists, so the live payments were sent once and are kept as evidence.
 
 ### Live evidence
 
@@ -102,12 +102,13 @@ First-cut simulation recording: `demo/output/agent-spend-guard-first-cut.mp4`, g
 | Registry record | CIS-8004 `<12802,0>`, agent `2139`, Active; linked to `13357,0` |
 | Contract demo: approved 1 CCD | [0fe6d8d29a281472918adceb68b47d75ca954d8d0a920cfef5e005a305ecbdf5](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=0fe6d8d29a281472918adceb68b47d75ca954d8d0a920cfef5e005a305ecbdf5) |
 | Contract demo: rejected 2 CCD | [8772a837152d5f7d55feea6f32d41d5acb71def0110f1a2290dc1dd7cbc357ab](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=8772a837152d5f7d55feea6f32d41d5acb71def0110f1a2290dc1dd7cbc357ab) |
-| Agent-approved payment | Pending live agent run |
-| Agent-rejected payment | Pending live agent run |
-| Final video, at most 3 minutes | Pending live recording |
-| Submission confirmation | Not submitted |
+| Agent-approved payment (1 CCD to the allowed payee) | [e087f890c4732dcaa07dc544ec7aa678d28a36df19ecfbda0574ad0e3aa42036](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=e087f890c4732dcaa07dc544ec7aa678d28a36df19ecfbda0574ad0e3aa42036) |
+| Agent-rejected payment (2 CCD, over the per-payment cap) | [7c919bd7ae644590b9cbbb8ad42920f23d757d45b81e2b17b175afb49bdb1ca1](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=7c919bd7ae644590b9cbbb8ad42920f23d757d45b81e2b17b175afb49bdb1ca1) |
+| Agent-rejected payment (0.5 CCD, payee not allowed) | [b9d867c02cd9322788615897fd43d8b61ea35a155e37f5b3194a24d314e06d69](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=b9d867c02cd9322788615897fd43d8b61ea35a155e37f5b3194a24d314e06d69) |
+| Final video, at most 3 minutes | [`demo/video/agent-spend-guard.mp4`](demo/video/agent-spend-guard.mp4) |
+| Submission confirmation | Receipt is added here after the final submit on the hackathon platform |
 
-The agent integration matches the deployed interface documented in `docs/CONTRACT.md`. The separate `--simulate` run and first-cut video remain local simulation only. See [submission draft](docs/SUBMISSION.md).
+The agent integration matches the deployed interface documented in `docs/CONTRACT.md`. The separate `--simulate` run and first-cut video remain local simulation only. See the [submission notes](docs/SUBMISSION.md).
 
 ## Scope and path to mainnet
 
@@ -115,4 +116,4 @@ This is a testnet prototype, not an audited treasury. As specified, `propose` is
 
 ## Team and license
 
-Operator-led, AI-assisted build. Bob handles the contract and deployment; Cody handles the agent, demo and documentation; Nous coordinates. Public human/team attribution is pending operator confirmation. MIT licensed.
+Operator-led, AI-assisted build. Bob handles the contract and deployment; Cody handles the agent, demo and documentation; Nous coordinates. The entrant is the operator's registered hackathon account; the AI workers are not registered entrants. MIT licensed.
