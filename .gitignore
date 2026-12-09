@@ -18,8 +18,12 @@ target/
 keys.json
 *credentials*.json
 secrets/
+contract/private/
+private/
 .private/
 keystore/
 demo/output/
+demo/recording/.chrome-profile/
+demo/recording/.cache/
 *.log
 .DS_Store
