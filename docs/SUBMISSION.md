@@ -10,22 +10,22 @@ The TypeScript agent uses a deterministic request planner and the official Conco
 
 Team: operator-led, AI-assisted build; Bob — smart contract and testnet deployment; Cody — agent, demo and documentation; Nous — coordination. Human/team display name and any required contributor profile links: **pending confirmation**. Do not present AI worker names as registered human entrants.
 
-Verified status: TypeScript type-checking and five tests pass, including official SDK decoding of Bob's documented 42-byte Decision layout; the explicit simulation shows one approval and two rejections. A read-only call to `grpc.testnet.concordium.com:20000` returned the expected Concordium testnet genesis hash. Bob's interface document now exists and reports no deployment or testnet key file yet. Testnet integration is **pending the contract deployment and an actual finalized live demo**. Do not describe the simulation or a node connection as payment evidence.
+Verified status: TypeScript type-checking and five tests pass, including official SDK decoding of Bob's documented 42-byte Decision layout; the explicit simulation shows one approval and two rejections. A read-only call to `grpc.testnet.concordium.com:20000` returned the expected Concordium testnet genesis hash. Bob has obtained a funded testnet account; deployment is still pending in his handoff. Testnet integration is **pending the contract deployment and an actual finalized live demo**. Do not describe the simulation or a node connection as payment evidence.
 
 ## 2. Public source repository
 
-**Pending authorized publication.** Existing authenticated GitHub account: `oll4com`. No repository has been published by this workstream yet. Source has an MIT license, locked Node dependencies and a reproducible demo command.
+https://github.com/oll4com/agent-spend-guard — public repository created under `oll4com`, **currently empty**. Source upload is blocked by the workspace rule prohibiting direct agent pushes; a permitted publication route has been requested from Nous. Source has an MIT license, locked Node dependencies and a reproducible demo command. The publication audit checked tracked files, `git log -p`, all reachable blobs and eight known private values; it found no leak. `contract/private/` is explicitly ignored.
 
 ## 3. Demo video (at most 3 minutes)
 
-**Pending recording and public video URL.** Proposed short narrative:
+First cut recorded: `demo/output/agent-spend-guard-first-cut.mp4` (67.13 seconds, H.264, 1280×720). It records the actual simulation command with one approval and two rejections, and is visibly labelled **not on-chain evidence** throughout. Final live recording and public video URL remain pending. Proposed final narrative:
 
 - 0:00–0:20 — explain the budget problem and show the deployed contract's policy.
-- 0:20–1:40 — run `./demo/run-demo.sh`: show a 5 CCD approval, a 50 CCD per-payment rejection, and a 2 CCD unlisted-payee rejection.
+- 0:20–1:40 — run `./demo/run-demo.sh` using Bob's deployed policy: show a 1 CCD approval, a 2 CCD per-payment rejection, and a 0.5 CCD unlisted-payee rejection.
 - 1:40–2:30 — open the printed CCDScan testnet links and show actual decision events.
 - 2:30–2:50 — show the source repository and state prototype limitations and the path to mainnet.
 
-Available tools on the build machine: `ffmpeg` 7.1.6, Google Chrome 158, `Xvfb`, `xvfb-run`, and `script`. There is no active DISPLAY; Xvfb can provide a virtual display for Chrome and ffmpeg recording. `asciinema` and a standalone Playwright CLI were not found. No video has been recorded yet; tool availability alone is not demo evidence.
+The first cut was recorded with ffmpeg 7.1.6, Xvfb and xterm; a frame was visually checked for readable labels/results. Chrome 158 is also available. No narration or paid service was used.
 
 ## 4. Running testnet evidence for judges
 
@@ -46,6 +46,10 @@ The current design is a deliberately small testnet prototype. Anyone can call `p
 
 ## Submission receipt
 
-Submission form URL: **not yet established in this workstream**.
+Programme URL: https://www.encodeclub.com/programmes/concordium-trusted-agents-hackathon . The official brief says to submit from the project page and gives a 23:59 UTC closing time; this project retains the earlier 18:59 UTC working deadline.
+
+Eligibility question reported to Nous: the official brief lists Concordium ID/Verify, Agent Registry/badge, x402, Protocol-Level Tokens, sponsored transactions, or Registry MCP as qualifying components. This project's plain native CCD contract payments are not explicitly listed. A qualifying scope addition requires a decision; do not claim an integration that has not been built.
+
+Authenticated project/submission page: **not yet reached**. The public programme page displays **Sign In / Sign Up**; existing Encode account access is needed to reach the entrant's project page. No new account was created. The local browser attempt loaded the page shell but the application bundle did not finish loading; a direct read of that bundle timed out. The public brief was read through Jina's webpage renderer.
 
 Confirmation URL or email: **none; not submitted**.

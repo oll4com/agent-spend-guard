@@ -1,11 +1,13 @@
 import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { auditLine, microCCD, planPayment, simulate, type Policy } from './core.js';
 
 async function main() {
   const args = process.argv.slice(2);
   if (args.some(arg => !['--simulate', '--require-mixed'].includes(arg))) throw new Error('Usage: npm start -- [--simulate] [--require-mixed]');
   const simulation = args.includes('--simulate');
-  const config = JSON.parse(await readFile(new URL('../demo-requests.json', import.meta.url), 'utf8')) as {
+  const requestFile = process.env.DEMO_REQUESTS ? resolve(process.env.DEMO_REQUESTS) : new URL('../demo-requests.json', import.meta.url);
+  const config = JSON.parse(await readFile(requestFile, 'utf8')) as {
     policy: { perPaymentCCD: string; dailyCCD: string; spentTodayCCD: string; balanceCCD: string; allowList: string[] };
     requests: string[];
   };

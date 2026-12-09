@@ -16,6 +16,20 @@ Giving an AI agent a wallet does not constrain what it can spend. A prompt askin
 
 Reasons: `0` approved; `1` per-payment cap; `2` daily cap; `3` payee not allowed; `4` insufficient contract balance. Infrastructure or execution errors are reported separately from policy rejection.
 
+### Architecture
+
+```text
+Owner ── deposits / sets limits / allows payees ──► spend_guard
+                                                    ▲
+Requests ─► deterministic planner ─► SDK propose ────┘
+                                                    │
+                               CCD transfer ◄── approved?
+                                                    │
+                           audit + CCDScan ◄── Decision event
+```
+
+`agent/src/core.ts` parses requests and validates decoded decisions. `agent/src/chain.ts` signs testnet contract updates and reads finalized events. `agent/src/main.ts` runs the proposals sequentially. `contract/` is the separate contract workstream. Simulation uses an explicitly labelled local stub and never substitutes for a failed live transaction.
+
 ## Concordium components
 
 - Rust/Wasm smart contracts and `concordium-std` (see [contract notes](docs/CONTRACT.md), once provided by the contract workstream).
@@ -42,23 +56,35 @@ Simulation is clearly labelled and produces **no blockchain transactions or expl
 
 1. Use the deployed testnet address and versioned module schema in `docs/CONTRACT.md`. The agent decodes logs using the event schema, or the `propose` return schema (Bob returns and logs the same `Decision` struct).
 2. Copy `agent/.env.example` to `agent/.env`. Set the contract index, schema path, a funded **testnet** wallet export and two real testnet account addresses. Keep the wallet in ignored `secrets/`, with file mode `600`.
-3. The owner configures a 10 CCD per-payment limit, a 20 CCD daily limit, at least 5 CCD available balance and remaining daily allowance, and allows `DEMO_ALLOWED_PAYEE`. `DEMO_STRANGER_PAYEE` must be a different account outside the allow-list. Follow Bob's contract instructions for setup; the agent does not silently alter owner policy.
+3. Bob's documented deployment uses a 1 CCD per-payment limit, a 5 CCD daily limit and a 10 CCD deposit. The `.env.example` selects `demo-testnet-requests.json` to match it: 1 CCD approved, 2 CCD over the cap, 0.5 CCD to an unlisted payee. The contract needs at least 1 CCD available balance and daily allowance. `DEMO_ALLOWED_PAYEE` is the account Bob allowed; `DEMO_STRANGER_PAYEE` must be a different account outside the allow-list. Follow Bob's contract instructions for setup; the agent does not silently alter owner policy.
 4. Run:
 
 ```sh
 ./demo/run-demo.sh
 ```
 
-The demo submits 5 CCD to the allowed payee, 50 CCD to that payee, and 2 CCD to the unlisted payee. It requires at least one finalized approval and one finalized rejection to report success. **Rerunning sends new transactions** and consumes another approved payment and transaction fees in faucet CCD. If finalization times out, inspect the printed transaction hash before retrying.
+The live request file submits 1 CCD to the allowed payee, 2 CCD to that payee, and 0.5 CCD to the unlisted payee. Without `DEMO_REQUESTS`, the default local fixture remains 5/50/2 CCD with a simulated 10/20 CCD policy. The live demo requires at least one finalized approval and one finalized rejection to report success. **Rerunning sends new transactions** and consumes another approved payment and transaction fees in faucet CCD. If finalization times out, inspect the printed transaction hash before retrying.
 
 Amounts are exact integer microCCD (1 CCD = 1,000,000 microCCD). Before signing, the client checks the node's genesis hash against Concordium testnet and the wallet's testnet environment. Only one process should submit transactions from the demo sender at a time.
 
 ## Evidence and current status
 
-- Public repository: **pending authorized publication**.
+- Public repository: https://github.com/oll4com/agent-spend-guard — **created; source upload pending the permitted publication route**.
 - Testnet contract: **pending Bob's deployment handoff** in `docs/CONTRACT.md`.
 - Approved / rejected transactions: **pending live demo**; links are printed by the agent.
 - Demo video (maximum 3 minutes): **pending live demo recording**.
+
+First-cut simulation recording: `demo/output/agent-spend-guard-first-cut.mp4`, generated with `python3 demo/record-first-cut.py` (requires ffmpeg, Xvfb and xterm). It records an actual local simulation run and explicitly labels it as not on-chain evidence. It is not the final submission video.
+
+### Live evidence (to be filled after finalization)
+
+| Evidence | URL / status |
+| --- | --- |
+| Contract instance | Pending Bob's deployment |
+| Agent-approved payment | Pending live agent run |
+| Agent-rejected payment | Pending live agent run |
+| Final video, at most 3 minutes | Pending live recording |
+| Submission confirmation | Not submitted |
 
 The agent integration matches the interface now documented in `docs/CONTRACT.md`; Bob reports it is not deployed yet. The official testnet gRPC endpoint was reached successfully and its genesis hash verified. A simulation or a node connection is not a deployed-contract proof. See [submission draft](docs/SUBMISSION.md).
 
