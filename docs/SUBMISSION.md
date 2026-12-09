@@ -57,4 +57,8 @@ The approved minimal qualifying addition is now real: testnet CIS-8004 Agent Reg
 
 Authenticated project page: reached on 9 December 2026 with the entrant's existing Encode Club session (programme dashboard: `https://www.encodeclub.com/my-programmes/concordium-trusted-agents-hackathon`). No new account was created.
 
-Confirmation URL or email: added here after the final submit.
+Submitted: **yes**, 9 December 2026 at 16:46 UTC (one press of "Submit Checkpoint"; the page showed "Success! Your submission has been saved." and the checkpoint button changed from "Submit Now" to "View / Edit Submission"). Evidence: `demo/output/encode-confirmation.png`.
+
+Final project URL: the platform gives no separate public project URL. The submission is on the authenticated programme page https://www.encodeclub.com/my-programmes/concordium-trusted-agents-hackathon (Checkpoint 2/2: Final Submissions, "View / Edit Submission").
+
+Fields as submitted: description, code repository https://github.com/oll4com/agent-spend-guard, demo video https://github.com/oll4com/agent-spend-guard/blob/main/demo/video/agent-spend-guard.mp4 (the draft held the repository link in this field; it was replaced before submitting), testnet link, components (Agent Registry MCP server only; no badge), path to mainnet. Slides and Live Demo were left empty (optional). No confirmation e-mail had been looked for at the time of this note.
