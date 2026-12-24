@@ -83,6 +83,13 @@ Simulation is clearly labelled and produces **no blockchain transactions or expl
 
 The live request file submits 1 CCD to the allowed payee, 2 CCD to that payee, and 0.5 CCD to the unlisted payee. Without `DEMO_REQUESTS`, the default local fixture remains 5/50/2 CCD with a simulated 10/20 CCD policy. The live demo requires at least one finalized approval and one finalized rejection to report success. **Rerunning sends new transactions** and consumes another approved payment and transaction fees in faucet CCD. If finalization times out, inspect the printed transaction hash before retrying.
 
+To check the deployed contract's rules yourself, without a wallet or any transaction:
+
+```sh
+npm ci --prefix contract/scripts
+node contract/scripts/verify-testnet.mjs
+```
+
 Amounts are exact integer microCCD (1 CCD = 1,000,000 microCCD). Before signing, the client checks the node's genesis hash against Concordium testnet and the wallet's testnet environment. Only one process should submit transactions from the demo sender at a time.
 
 ## Evidence and current status

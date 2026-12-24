@@ -81,6 +81,7 @@ node contract/scripts/verify-testnet.mjs
 The deployment command resumes the transaction journal; keep `deployment.json` to avoid repeat deposits/proposals.
 It is pinned to the official TESTNET node and rejects account exports marked for another environment.
 The verification command only simulates calls and needs no private keys.
+It works on a fresh clone without the Rust build, because `contract/dist/spend_guard.schema.bin` is committed; the other `dist` files come from `build.sh`.
 
 Built artifacts: `contract/dist/spend_guard.wasm.v1` (versioned deployable module),
 `contract/dist/spend_guard.schema.bin` (versioned module schema),
