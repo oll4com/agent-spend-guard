@@ -106,7 +106,7 @@ First-cut simulation recording: `demo/output/agent-spend-guard-first-cut.mp4`, g
 | Agent-rejected payment (2 CCD, over the per-payment cap) | [7c919bd7ae644590b9cbbb8ad42920f23d757d45b81e2b17b175afb49bdb1ca1](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=7c919bd7ae644590b9cbbb8ad42920f23d757d45b81e2b17b175afb49bdb1ca1) |
 | Agent-rejected payment (0.5 CCD, payee not allowed) | [b9d867c02cd9322788615897fd43d8b61ea35a155e37f5b3194a24d314e06d69](https://testnet.ccdscan.io/?dcount=1&dentity=transaction&dhash=b9d867c02cd9322788615897fd43d8b61ea35a155e37f5b3194a24d314e06d69) |
 | Final video, at most 3 minutes | [`demo/video/agent-spend-guard.mp4`](demo/video/agent-spend-guard.mp4) |
-| Submission confirmation | Receipt is added here after the final submit on the hackathon platform |
+| Submission confirmation | Submitted 9 December 2026, 16:46 UTC; see the [submission notes](docs/SUBMISSION.md) |
 
 The agent integration matches the deployed interface documented in `docs/CONTRACT.md`. The separate `--simulate` run and first-cut video remain local simulation only. See the [submission notes](docs/SUBMISSION.md).
 
